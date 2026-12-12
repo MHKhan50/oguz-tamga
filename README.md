@@ -42,6 +42,8 @@ FLORES+ devtest, 1,012 sentences per language, 20 directed pairs; open-set test 
 | e5_small | 0.968 | 0.956 | 0.994 | 0.969 |
 | labse | 0.998 | 0.998 | 0.998 | 0.998 |
 
+![Retrieval accuracy by method and script](figures/retrieval_by_script.png)
+
 **Open set** (true sentence removed for half the queries; threshold set on dev)
 
 | Method | Confidence | Right move | True evidence | Wrong evidence | Answered with no evidence |
