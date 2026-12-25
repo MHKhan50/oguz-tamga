@@ -1,6 +1,7 @@
 # OğuzTamga
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24167553.svg)](https://doi.org/10.5281/zenodo.24167553)
+[![tests](https://github.com/MHKhan50/oguz-tamga/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/oguz-tamga/actions/workflows/tests.yml)
 
 *Evidence-stamped cross-lingual retrieval for Turkic languages*
 
