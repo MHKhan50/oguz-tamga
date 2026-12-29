@@ -57,6 +57,17 @@ FLORES+ devtest, 1,012 sentences per language, 20 directed pairs; open-set test 
 
 Each method is shown with its better confidence signal; every row is in `results/tables.md`.
 
+![Open-set outcomes by method](figures/open_set_outcomes.png)
+
+*Green is the right move. When the evidence exists, the character methods mostly say "nothing found" instead of
+answering wrongly; when it does not exist, every method usually says so. LaBSE does both best.*
+
+![Recall@1 for every query and evidence language](figures/recall_by_pair.png)
+
+*Per language pair (red lines separate Latin from Cyrillic script). The character method drops to about 0.6 when the
+query and the evidence are in different scripts; the dense e5_small model barely changes. Both figures:
+`python scripts/plot_results.py`.*
+
 What the numbers say:
 
 - **Sentence embeddings win by a wide margin.** LaBSE found the right sentence 99.8% of the time in every script setting, e5-small 96.8%. The best lexical method reached 72.5%.
