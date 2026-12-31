@@ -156,3 +156,22 @@ See `CITATION.cff`.
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Beyond v0.1: more languages, hybrid search and answers
+
+`oguztamga.extended` sits beside the study (the v0.1 results above are unchanged):
+
+```python
+from oguztamga import extended as X
+idx = X.Index.from_folder("my_notes", "tur")            # your own .txt/.md files, source = file:line
+print(X.answer(idx, "Osmanlı'nın ilk başkenti", "tur")["text"])
+```
+
+- Turkmen, Tatar, Bashkir and Uyghur (Arabic script), and a rough consonant reading of Ottoman Turkish, all mapped to
+  the study's common Latin spelling; transliteration back to Cyrillic for showing a query in the corpus script
+- hybrid search: character n-grams plus an optional dense encoder, fused by reciprocal rank, then a reranker (word
+  overlap, or a cross-encoder you supply)
+- answers are quoted sentences, each with its source, labelled in the question's language; below the threshold the
+  agent refuses ("Yeterli kanıt bulunamadı.")
+- threshold calibration from a labelled set (risk-coverage) and a risk-coverage chart in the four project colours
+- `X.serve(idx)` gives other agents a small JSON API on this computer (`POST {"query", "lang"}`)
