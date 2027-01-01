@@ -17,6 +17,7 @@ dense = ["sentence-transformers>=2.7"]
 
 [project.scripts]
 oguztamga = "oguztamga.cli:main"
+oguztamga-mcp = "oguztamga.mcp_server:main"
 
 [tool.setuptools]
 packages = ["oguztamga"]

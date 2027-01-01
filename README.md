@@ -151,6 +151,18 @@ Code: MIT. FLORES+: CC BY-SA 4.0, downloaded at run time and never stored in thi
 
 See `CITATION.cff`.
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`oguztamga-mcp` (or `python -m oguztamga.mcp_server`) starts oguztamga as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"oguztamga": {"command": "oguztamga-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**
