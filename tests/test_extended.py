@@ -26,7 +26,7 @@ def test_hybrid_search_and_answer():
     assert hits[0]["source"] == "tr:2"
     kz = idx.search("Астана астанасы", "kaz", top=2)
     assert kz[0]["source"] == "kk:1"
-    dense = lambda texts: [[len(t), t.count("a")] for t in texts]  # noqa: E731
+    dense = lambda texts: [[len(t), t.count("a")] for t in texts]
     assert X.Index(ITEMS, dense).search("Ankara", "tur", top=2)
     a = X.answer(idx, "Türkiye başkenti neresi", "tur")
     assert a["status"] == "answered" and "(Kaynak: tr:2)" in a["text"]

@@ -6,6 +6,7 @@ import csv
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,7 +26,7 @@ def read(name):
 def open_set():
     s = {(r["method"], r["confidence"]): r for r in read("summary.csv") if r["pairs"] == "all"}
     names = [m for m, _ in BEST]
-    get = lambda k: np.array([float(s[b][k]) for b in BEST])                                   # noqa: E731
+    get = lambda k: np.array([float(s[b][k]) for b in BEST])
     true_e, wrong_e, abst = get("answered_with_true_evidence"), get("answered_with_wrong_evidence"), get("abstained_when_evidence_existed")
     no_ans = get("answered_when_no_evidence")
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.6), gridspec_kw={"width_ratios": [1.6, 1]})

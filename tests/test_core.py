@@ -4,11 +4,24 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-
 from fixtures import corpus, fake_archive
+
 from oguztamga.agent import OguzTamgaAgent
-from oguztamga.data import download_flores200, find_data_file, load_split, read_records, read_source, records_to_lines
-from oguztamga.evaluate import closed_set, missing_mask, open_set_predictions, open_set_report, pick_threshold
+from oguztamga.data import (
+    download_flores200,
+    find_data_file,
+    load_split,
+    read_records,
+    read_source,
+    records_to_lines,
+)
+from oguztamga.evaluate import (
+    closed_set,
+    missing_mask,
+    open_set_predictions,
+    open_set_report,
+    pick_threshold,
+)
 from oguztamga.experiment import run, script_pair
 from oguztamga.languages import directed_pairs, flores_code
 from oguztamga.normalise import prepare

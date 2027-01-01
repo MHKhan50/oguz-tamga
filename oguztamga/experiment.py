@@ -7,7 +7,14 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .evaluate import CONFIDENCE, closed_set, missing_mask, open_set_predictions, open_set_report, pick_threshold
+from .evaluate import (
+    CONFIDENCE,
+    closed_set,
+    missing_mask,
+    open_set_predictions,
+    open_set_report,
+    pick_threshold,
+)
 from .languages import CYRILLIC, directed_pairs
 from .retrievers import score_matrix
 
